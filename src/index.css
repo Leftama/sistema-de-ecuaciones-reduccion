@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Montserrat:wght@300;400;600;700&display=swap');
+
+@theme {
+  --font-special: "Special Elite", system-ui;
+  --font-montserrat: "Montserrat", sans-serif;
+  
+  --color-hospital-bg: #0a0a0a;
+  --color-bone-white: #f5f5f5;
+  --color-blood-red: #8b0000;
+  --color-neon-red: #ff0000;
+  --color-neon-green: #00ff41;
+  --color-medical-gray: #2a2a2a;
+}
+
+@layer base {
+  body {
+    @apply bg-hospital-bg text-bone-white font-montserrat antialiased overflow-x-hidden;
+  }
+}
+
+/* Custom effects */
+.flicker {
+  animation: flicker 2s linear infinite;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+  }
+  20%, 22%, 24%, 55% {
+    opacity: 0.1;
+  }
+}
+
+.rain-overlay {
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(255,255,255,0.05) 100%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.scanline {
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 255, 65, 0.1);
+  position: absolute;
+  top: 0;
+  z-index: 20;
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanline {
+  0% { top: 0%; }
+  100% { top: 100%; }
+}
